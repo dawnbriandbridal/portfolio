@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dawn Briand Bridal Service</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Libre+Franklin:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FFFDF9;
+    --blush: #E8D5CC;
+    --rose: #C9A99A;
+    --gold: #B8956A;
+    --gold-light: #D4B896;
+    --charcoal: #2C2824;
+    --charcoal-light: #5A534D;
+    --text-soft: #7A736D;
+    --divider: #E8E2DB;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-snap-type: y proximity;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rose) var(--cream);
+  }
+
+  body {
+    font-family: 'Libre Franklin', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  .snap-section {
+    scroll-snap-align: start;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.4s ease;
+    background: transparent;
+  }
+
+  nav.scrolled {
+    background: rgba(250, 247, 242, 0.95);
+    backdrop-filter: blur(12px);
+    padding: 1rem 3rem;
+    box-shadow: 0 1px 0 var(--divider);
+  }
+
+  nav.dark-section {
+    background: rgba(44, 40, 36, 0.95);
+    backdrop-filter: blur(12px);
+    box-shadow: none;
+  }
+
+  nav.dark-section .nav-logo { color: var(--cream); }
+  nav.dark-section .nav-links a { color: var(--rose); }
+  nav.dark-section .nav-links a:hover { color: var(--cream); }
+  nav.dark-section .nav-links a.active { color: var(--gold-light); }
+  nav.dark-section .nav-toggle span { background: var(--cream); }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+    transition: color 0.4s;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--charcoal-light);
+    font-weight: 400;
+    position: relative;
+    transition: color 0.3s;
+    cursor: pointer;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links a:hover { color: var(--charcoal); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-links a.active { color: var(--gold); }
+  .nav-links a.active::after { width: 100%; background: var(--gold); }
+
+  /* MOBILE NAV */
+  .nav-toggle { display: none; cursor: pointer; background: none; border: none; padding: 8px; }
+  .nav-toggle span { display: block; width: 22px; height: 1.5px; background: var(--charcoal); margin: 5px 0; transition: all 0.3s; }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    background: linear-gradient(165deg, var(--warm-white) 0%, var(--cream) 40%, var(--blush) 100%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 70% 20%, rgba(184, 149, 106, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(201, 169, 154, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 1; text-align: center; width: 100%; }
+
+  .hero-tagline {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    font-weight: 500;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--charcoal);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.5s forwards;
+  }
+
+  .hero h1 em { font-style: italic; color: var(--gold); }
+
+  .hero-sub {
+    font-size: 0.95rem;
+    color: var(--text-soft);
+    max-width: 420px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.7s forwards;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    padding: 0.9rem 2.5rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: all 0.4s ease;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.9s forwards;
+    cursor: pointer;
+    background: transparent;
+    font-family: 'Libre Franklin', sans-serif;
+  }
+
+  .hero-cta:hover { background: var(--gold); color: var(--warm-white); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 0; right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.2s forwards;
+  }
+
+  .scroll-hint span {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 6rem 3rem;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    color: var(--charcoal);
+  }
+
+  .section-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin: 1.5rem auto 0;
+  }
+
+  /* GALLERY */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .gallery-item {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--blush);
+  }
+
+  .gallery-item:last-child { grid-column: 1 / -1; aspect-ratio: 21/9; }
+
+  .gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+
+  .gallery-item:hover .gallery-img { transform: scale(1.05); }
+
+  .gallery-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 2rem 1.5rem;
+    background: linear-gradient(to top, rgba(44,40,36,0.7) 0%, transparent 100%);
+    color: white;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+  .gallery-overlay h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+  }
+
+  .gallery-overlay span {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+
+  /* PLACEHOLDER IMAGES */
+  .placeholder-img {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.8rem;
+    background: linear-gradient(135deg, var(--blush) 0%, var(--rose) 100%);
+    transition: transform 0.8s ease;
+  }
+
+  .gallery-item:hover .placeholder-img { transform: scale(1.05); }
+  .placeholder-img svg { opacity: 0.35; }
+  .placeholder-img span {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(44,40,36,0.35);
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--charcoal);
+    color: var(--cream);
+    padding: 6rem 3rem;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .contact-grid {
+    max-width: 1000px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+
+  .contact-info h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .contact-info p {
+    color: var(--rose);
+    line-height: 1.8;
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+  }
+
+  .contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    color: var(--blush);
+  }
+
+  .contact-detail svg { opacity: 0.6; flex-shrink: 0; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+
+  .contact-form input,
+  .contact-form textarea {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 1rem 1.2rem;
+    color: var(--cream);
+    font-family: 'Libre Franklin', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder {
+    color: rgba(232, 213, 204, 0.4);
+    font-weight: 300;
+  }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus { border-color: var(--gold); }
+
+  .contact-form textarea { resize: vertical; min-height: 130px; }
+  .contact-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+  .submit-btn {
+    padding: 1rem 2.5rem;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    font-family: 'Libre Franklin', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    align-self: flex-start;
+  }
+
+  .submit-btn:hover { background: var(--gold); color: var(--charcoal); }
+
+  /* ABOUT SECTION */
+  .about-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 3rem;
+    background: var(--cream);
+  }
+
+  .about-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .about-portrait {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blush) 0%, var(--rose) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin: 0 auto 2.5rem;
+  }
+
+  .about-portrait svg { opacity: 0.3; }
+  .about-portrait span {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(44,40,36,0.3);
+  }
+
+  .about-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+    color: var(--charcoal);
+  }
+
+  .about-text p {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: var(--charcoal-light);
+    margin-bottom: 1.2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* TIMELINE */
+  .timeline-section {
+    border-top: 1px solid var(--divider);
+    padding-top: 3rem;
+    margin-top: 3rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 1.5rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--divider);
+    text-align: left;
+  }
+
+  .timeline-year {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    font-weight: 400;
+  }
+
+  .timeline-detail h3 {
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+    color: var(--charcoal);
+  }
+
+  .timeline-detail p {
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 3rem;
+    border-top: 1px solid var(--divider);
+    background: var(--cream);
+  }
+
+  footer .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  footer p {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    html { scroll-snap-type: y proximity; }
+    nav { padding: 1.2rem 1.5rem; }
+    nav.scrolled { padding: 0.8rem 1.5rem; }
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0; right: 0;
+      background: rgba(250, 247, 242, 0.98);
+      backdrop-filter: blur(12px);
+      padding: 2rem;
+      gap: 1.5rem;
+      text-align: center;
+    }
+    nav.dark-section .nav-links.open {
+      background: rgba(44, 40, 36, 0.98);
+    }
+    .nav-toggle { display: block; }
+
+    .section { padding: 4rem 1.5rem; min-height: auto; }
+    .gallery { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .gallery-item:last-child { grid-column: 1 / -1; }
+    .gallery-overlay { opacity: 1; }
+
+    .contact-section { padding: 4rem 1.5rem; min-height: auto; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .contact-form .form-row { grid-template-columns: 1fr; }
+
+    .about-section { padding: 4rem 1.5rem; min-height: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Dawn Briand</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#portfolio" data-section="portfolio">Portfolio</a></li>
+    <li><a href="#contact" data-section="contact">Contact</a></li>
+    <li><a href="#about" data-section="about">About</a></li>
+  </ul>
+  <button class="nav-toggle" onclick="toggleNav()" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero snap-section" id="hero">
+  <div class="hero-content">
+    <p class="hero-tagline">Bridal Hair Styling</p>
+    <h1>Dawn Briand<br><em>Bridal Service</em></h1>
+    <p class="hero-sub">Creating timeless, elegant bridal hairstyles that make you feel as beautiful as your day deserves.</p>
+    <a href="#portfolio" class="hero-cta">View My Work</a>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="section snap-section" id="portfolio">
+  <div class="section-header fade-in">
+    <p class="section-label">Portfolio</p>
+    <h2 class="section-title">Featured Work</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="gallery">
+    <div class="gallery-item fade-in">
+      <div class="placeholder-img">
+        <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Your photo</span>
+      </div>
+      <div class="gallery-overlay">
+        <h3>Classic Updo</h3>
+        <span>Spring Wedding</span>
+      </div>
+    </div>
+    <div class="gallery-item fade-in">
+      <div class="placeholder-img">
+        <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Your photo</span>
+      </div>
+      <div class="gallery-overlay">
+        <h3>Romantic Waves</h3>
+        <span>Garden Ceremony</span>
+      </div>
+    </div>
+    <div class="gallery-item fade-in">
+      <div class="placeholder-img">
+        <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Your photo</span>
+      </div>
+      <div class="gallery-overlay">
+        <h3>Bohemian Braids</h3>
+        <span>Beach Wedding</span>
+      </div>
+    </div>
+    <div class="gallery-item fade-in">
+      <div class="placeholder-img">
+        <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Your photo</span>
+      </div>
+      <div class="gallery-overlay">
+        <h3>Elegant Chignon</h3>
+        <span>Black Tie Affair</span>
+      </div>
+    </div>
+    <div class="gallery-item fade-in">
+      <div class="placeholder-img">
+        <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Your photo</span>
+      </div>
+      <div class="gallery-overlay">
+        <h3>Bridal Party</h3>
+        <span>Full Styling Suite</span>
+      </div>
+    </div>
+    <div class="gallery-item fade-in">
+      <div class="placeholder-img">
+        <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Your photo</span>
+      </div>
+      <div class="gallery-overlay">
+        <h3>Vintage Glamour</h3>
+        <span>Estate Wedding</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section snap-section" id="contact">
+  <div class="contact-grid">
+    <div class="contact-info fade-in">
+      <p class="section-label" style="color: var(--gold-light); margin-bottom: 1rem;">Get in Touch</p>
+      <h2>Let's Create<br>Something Beautiful</h2>
+      <p>I'd love to hear about your wedding day vision. Whether you're planning an intimate elopement or a grand celebration, let's design the perfect look together.</p>
+      <div class="contact-detail">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        dawnbriandbridal@gmail.com
+      </div>
+      <div class="contact-detail">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        (514) 887-4432
+      </div>
+      <div class="contact-detail">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Montreal, Quebec
+      </div>
+    </div>
+    <form class="contact-form fade-in" action="https://formsubmit.co/dawnbriandbridal@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New Bridal Inquiry from Website">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="">
+      <div class="form-row">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="tel" name="phone" placeholder="Phone Number" required>
+      </div>
+      <input type="text" name="wedding-details" placeholder="Wedding Date & Venue">
+      <textarea name="message" placeholder="Tell me about your dream wedding look..."></textarea>
+      <button type="submit" class="submit-btn">Send Inquiry</button>
+    </form>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section snap-section" id="about">
+  <div class="about-inner">
+    <p class="section-label fade-in">About</p>
+    <div class="section-divider fade-in" style="margin: 0 auto 3rem;"></div>
+    <div class="about-portrait fade-in">
+      <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+      <span>Your portrait</span>
+    </div>
+    <div class="about-text fade-in">
+      <h2>Hello, I'm Dawn</h2>
+      <p>I'm a bridal hair stylist with a passion for creating looks that feel as effortless as they are elegant. Every bride has a unique vision for her wedding day, and my job is to bring that vision to life — one pin, one curl, one finishing touch at a time.</p>
+      <p>Beyond bridal work, I also offer everyday hair styling from my at-home salon in Beaconsfield. Whether you're looking for a fresh cut, a new colour, or a blowout for a special occasion, my door is always open.</p>
+      <p>From classic updos to romantic waves, I work with each client to design a look that complements their style and makes them feel like the most radiant version of themselves.</p>
+      <p>Based out of Beaconsfield, I serve weddings throughout Montreal and beyond, and am always happy to travel for destination celebrations.</p>
+    </div>
+
+    <div class="timeline-section fade-in">
+      <p class="section-label" style="margin-bottom: 2rem;">Experience</p>
+      <div class="timeline-item">
+        <span class="timeline-year">2024</span>
+        <div class="timeline-detail">
+          <h3>Dawn Briand Bridal Service</h3>
+          <p>Launched independent bridal styling practice specializing in wedding day hair.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">2022</span>
+        <div class="timeline-detail">
+          <h3>Senior Stylist — [Salon Name]</h3>
+          <p>Refined bridal expertise working with wedding parties of all sizes.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">2020</span>
+        <div class="timeline-detail">
+          <h3>Certified Bridal Specialist</h3>
+          <p>Completed advanced training in bridal and special occasion styling.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">2018</span>
+        <div class="timeline-detail">
+          <h3>Cosmetology License</h3>
+          <p>Graduated from [School Name] and began professional styling career.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Dawn Briand Bridal</span>
+  <p>&copy; 2026 Dawn Briand Bridal Service. All rights reserved.</p>
+</footer>
+
+<script>
+  // NAV SCROLL + DARK SECTION DETECTION
+  const nav = document.getElementById('navbar');
+  const contactSection = document.getElementById('contact');
+
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+
+    const contactRect = contactSection.getBoundingClientRect();
+    const navHeight = nav.offsetHeight;
+    const inContact = contactRect.top < navHeight && contactRect.bottom > navHeight;
+    nav.classList.toggle('dark-section', inContact && window.scrollY > 50);
+  });
+
+  // ACTIVE NAV LINK ON SCROLL
+  const sections = document.querySelectorAll('.snap-section');
+  const navLinksAll = document.querySelectorAll('.nav-links a[data-section]');
+
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinksAll.forEach(a => a.classList.remove('active'));
+        const active = document.querySelector('.nav-links a[data-section="' + id + '"]');
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(s => sectionObserver.observe(s));
+
+  // CLOSE NAV ON LINK CLICK
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => closeNav());
+  });
+
+  // MOBILE NAV
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  function closeNav() {
+    document.getElementById('navLinks').classList.remove('open');
+  }
+
+  // FADE-IN OBSERVER
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
+</script>
+
+</body>
+</html>
